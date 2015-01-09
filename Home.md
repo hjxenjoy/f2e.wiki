@@ -1,1 +1,4 @@
-Welcome to the f2e wiki!
+# 前端开发wiki指引
+
+* [日期wiki](https://github.com/hjxenjoy/f2e/wiki/jquery-calendar)
+
