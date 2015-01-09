@@ -52,6 +52,7 @@ $.calendarPair({
   start: $('#startDate'),
   end: $('#endDate'),
   touchable: false
+});
 ```
 
 ### 参数说明
