@@ -128,16 +128,15 @@ after: function (year, month, dateList) {
 | start    | jQuery Dom对象 | null | 起始日期文本框jQuery对象 |
 | end | jQuery Dom对象 | null | 结束日期文本框jQuery对象 |
 | touchable | Boolean | undefined | 开始结束日期是否可以为同一天，不设置则为true |
-| scope | Function | null | 特殊定义方法，介绍见下文 |
+| scope | String | null | 特殊限制，介绍见下文 |
 
 * 以上四个参数是为区间日期的专属参数，其他配置参数均代表日期插件参数，在前面已经做了说明
-* 方法`scope`说明
+* 参数`scope`说明
 
-当时做这个方法是因为项目中有一个需求，要求区间必须在同一年，这时enable就不能完全满足要求，它是动态的，方法调用如下
+当时做这个方法是因为项目中有一个需求，要求选择日期跨度不超过一年，这时enable就不能完全满足要求，它是动态的，方法调用如下
 
 ```javascript
-scope: function (date) { // date 表示起始或者结束日期被点击后的日期时间对象
-  var year = date.getFullYear();
-  return [new Date(year, 0, 1), new Date(year, 11, 31)]; // 重新设置enable属性为所选日期所在年
-}
+scope: 'year,1'
 ```
+
+> 值为逗号隔开的字符串，逗号前一个字符串为`year` or `month` or `day`，理解为跨度单位，后一个字符串代表跨度值
